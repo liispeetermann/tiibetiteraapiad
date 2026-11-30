@@ -436,3 +436,8 @@ body.menu-open .burger span:last-child{transform:translateY(-1px) rotate(-45deg)
 .video-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#f00;border-radius:12px}
 .video-play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
 .video-fallback:hover .video-play{background:#c00}
+
+/* Broneeri seanss: Kuurid box across the full width, prices in three columns (one column on mobile) */
+.kuurid-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.kuurid-prices p{margin:0}
+@media (max-width:767px){ .kuurid-prices{grid-template-columns:1fr;gap:20px} }

@@ -1,3 +1,12 @@
+/* When a page is opened straight from disk (file://), folder links such as "artiklid/" would show a file list.
+   Point them at the folder's index.html instead. On the live site (http/https) nothing changes. */
+(function () {
+  if (location.protocol !== 'file:') return;
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    if (a.protocol === 'file:' && /\/$/.test(a.pathname)) a.pathname += 'index.html';
+  });
+})();
+
 /* Gentle fade-and-rise as content scrolls into view.
    Skipped when the visitor prefers reduced motion or the browser lacks IntersectionObserver. */
 (function () {
