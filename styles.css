@@ -59,7 +59,7 @@ li p,li p:last-child{margin:.5em 0}
 .beige{background:var(--beige)}
 .maroon{background:var(--maroon);color:#fff}
 .maroon a{color:#fff}
-.bgimg{background:#000 var(--bg) center/cover no-repeat;color:#fff}
+.bgimg{background-color:#000;background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff} /* the image itself is set on each section (style="background-image:url(...)") so its path resolves from the page */
 .bgimg::before{content:"";position:absolute;inset:0;background:#000;opacity:var(--ov,0)}
 .bgimg>*{position:relative}
 .bgimg a{color:#fff}
@@ -441,3 +441,27 @@ body.menu-open .burger span:last-child{transform:translateY(-1px) rotate(-45deg)
 .kuurid-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .kuurid-prices p{margin:0}
 @media (max-width:767px){ .kuurid-prices{grid-template-columns:1fr;gap:20px} }
+
+/* Language switch (ET / EN): next to the booking button on desktop, at the bottom of the mobile menu */
+.header-cta{display:flex;align-items:center;gap:22px}
+.lang{color:#fff;text-decoration:none;font-family:var(--button);font-weight:500;font-size:var(--p);letter-spacing:.06em;border-bottom:1px solid transparent}
+.lang:hover{border-bottom-color:currentColor}
+.on-light .lang{color:#000}
+@media (max-width:767px){
+  .header-cta{display:none}
+  .mobile-menu a.lang{font-family:var(--body);font-size:1rem;letter-spacing:.04em;opacity:.85;margin-top:8px}
+}
+
+/* Small flags in front of the language links: Estonian flag for ET, UK flag for EN */
+.lang{display:inline-flex;align-items:center;gap:7px}
+.lang::before{content:"";flex:none;height:13px;background:center/100% 100% no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.lang[lang="et"]::before{width:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 33 21'%3E%3Crect width='33' height='7' fill='%230072CE'/%3E%3Crect y='7' width='33' height='7' fill='%23000'/%3E%3Crect y='14' width='33' height='7' fill='%23fff'/%3E%3C/svg%3E")}
+.lang[lang="en"]::before{width:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v30 h60 v-30 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23012169'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Cookie banner (consent.js) */
+.cookie-banner{position:fixed;left:20px;bottom:20px;z-index:70;max-width:420px;background:#fff;color:#000;border:2px solid var(--beige);box-shadow:0 8px 30px rgba(0,0,0,.12);padding:22px 24px;font-size:15px;line-height:1.5}
+.cookie-banner[hidden]{display:none}
+.cookie-banner p{margin:0 0 16px}
+.cookie-actions{display:flex;gap:10px}
+.cookie-actions .btn{flex:1;padding:0 .8em}
+@media (max-width:767px){ .cookie-banner{left:12px;right:12px;bottom:12px;max-width:none;padding:18px} }
