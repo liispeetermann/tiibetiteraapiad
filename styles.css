@@ -465,3 +465,9 @@ body.menu-open .burger span:last-child{transform:translateY(-1px) rotate(-45deg)
 .cookie-actions{display:flex;gap:10px}
 .cookie-actions .btn{flex:1;padding:0 .8em}
 @media (max-width:767px){ .cookie-banner{left:12px;right:12px;bottom:12px;max-width:none;padding:18px} }
+.cookie-prefs{margin:0 0 16px;display:grid;gap:12px}
+.cookie-prefs[hidden],.cookie-actions[hidden],.cookie-link[hidden]{display:none}
+.cookie-opt{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.cookie-opt input{margin-top:3px;accent-color:var(--maroon);width:16px;height:16px;flex:none}
+.cookie-opt strong{display:block}
+.cookie-link{background:none;border:0;padding:0;margin-top:12px;font:inherit;font-size:14px;color:#000;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
